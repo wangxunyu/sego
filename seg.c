@@ -56,10 +56,10 @@ trie_t dict;
                       ((x1).tv_usec-(x0).tv_usec))
 int mygetline() {
     int i = 0;
-    char ch;
+    int ch;
 
     do {
-        ch = (char)getc(stdin);
+        ch = getc(stdin);
         if (ch != EOF || ch != '\n') src[i++] = ch;
     } while (ch != EOF && ch != '\n' && i<2048);
     src[i-1] = '\0';
@@ -71,7 +71,7 @@ void usage(char *s) {
 }
 
 int main(int argc, char *argv[]) {
-    char ch;
+    int ch;
     int ret;
     int verbose = 0;
     char fn[128];
